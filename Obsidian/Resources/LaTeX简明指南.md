@@ -17,7 +17,7 @@
 `\maketitle` 在这行命令的位置，将前言部分的标题，作者，日期都显示出来
 
 `\end{document}` 文章结束
-#### 1.文字处理
+### 1. 文字处理
 
 `\textbf{...}`  Bold Font 将文字加粗
 
@@ -25,17 +25,17 @@
 
 `underline{...}` 下划线
 
-#### 2.内容结构
+### 2. 内容结构
 
 按照块大小进行排序:
 
-`\part{篇名}`
-	`\chapter{章名}`
-		`\section{节名}` article类型，最高级就是section
-			`\subsection{小节}`	
-				`\subsubsection{小小节}`
+- `\part{篇名}`
+  - `\chapter{章名}`
+    - `\section{节名}`（`article` 类型的文档从 `\section` 开始）
+      - `\subsection{小节}`
+        - `\subsubsection{小小节}`
 
-#### 3.插入图片（需导入包{graphicx}
+### 3. 插入图片（需导入 `graphicx` 包）
 
 在一个块内对图片进行处理:
 `\begin{figure}` 
@@ -48,7 +48,7 @@
 
 `\end{figure}` 结束
 
-#### 4.列表
+### 4. 列表
 
 `\begin{itemize}` 无序表格，有序表格需要替换为`enumerate`
 
@@ -58,7 +58,7 @@
 
 `\end{itemize}` 结束
 
-#### 5.表格
+### 5. 表格
 
 `\begin{table}` 
 
@@ -76,7 +76,7 @@
 
 `\end{table}` 表格样式编辑结束
 
-#### 6.公式
+### 6. 公式
 **行内公式**:`$E=mc^2$`  可与文字一起排版
 
 **独立公式** ：

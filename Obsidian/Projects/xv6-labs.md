@@ -4,16 +4,16 @@
 
 ## 目录
 
-- [[#实验指南 (Lab guidance)]]
-- [[#Lab: Xv6 与 Unix 实用工具 (Xv6 and Unix utilities)]]
-- [[#Lab: 系统调用 (system calls)]]
-- [[#Lab: 页表 (page tables)]]
-- [[#Lab: Traps (陷阱)]]
-- [[#Lab: 写时复制 fork (Copy-on-Write Fork for xv6)]]
-- [[#Lab: 锁 (locks)]]
-- [[#Lab: 网络 (networking)]]
-- [[#Lab: 文件系统 (file system)]]
-- [[#Lab: mmap (内存映射，hard)]]
+- [实验指南 (Lab guidance)](#lab-guidance)
+- [Lab: Xv6 与 Unix 实用工具 (Xv6 and Unix utilities)](#lab-xv6-and-unix-utilities)
+- [Lab: 系统调用 (system calls)](#lab-system-calls)
+- [Lab: 页表 (page tables)](#lab-page-tables)
+- [Lab: Traps (陷阱)](#lab-traps)
+- [Lab: 写时复制 fork (Copy-on-Write Fork for xv6)](#lab-copy-on-write-fork-for-xv6)
+- [Lab: 锁 (locks)](#lab-locks)
+- [Lab: 网络 (networking)](#lab-networking)
+- [Lab: 文件系统 (file system)](#lab-file-system)
+- [Lab: mmap (内存映射，hard)](#lab-mmap-hard)
 
 ---
 
@@ -1645,7 +1645,7 @@ Tulip 拥有控制与状态寄存器（CSR），软件使用它们来初始化 T
 
 Tulip 使用 DMA（直接内存访问）从 RAM 中读取传出数据包，并将传入数据包复制到 RAM 中以便软件进行处理。为了实现高效的批处理，Tulip 允许驱动程序向其提供多个待发送的数据包，以及多个可供 Tulip 复制所接收数据包的内存区域。驱动程序使用发送或接收描述符来描述这些数据包缓冲区中的每一个，描述符中包含缓冲区的内存地址、长度和状态，详见 Tulip 手册的第 4.2 节。你可以将 Tulip 配置为将固定大小的描述符数组用作环形队列，这样在发送或接收到最后一个描述符后，Tulip 会回绕到数组的第一个描述符。
 
-##### 第一步: 初始化
+#### 第一步: 初始化
 
 修改 `tulip.c` 中的 `tulip_init()` 以初始化 Tulip 硬件。以下是你需要做的事情的大致轮廓；上面指出的手册章节包含具体细节。
 
@@ -1659,7 +1659,7 @@ Tulip 使用 DMA（直接内存访问）从 RAM 中读取传出数据包，并�
 
 设置 CSR6 中的第 25 位，以及 ST、PR 和 SR 位。
 
-##### 第二步: 发送
+#### 第二步: 发送
 
 当 `net.c` 中的网络栈需要发送数据包时，它会调用 `tulip_xmit()`，并传入一个指向保存待发送数据包的缓冲区的指针；`net.c` 使用 `kalloc()` 分配该缓冲区。你的发送代码必须将指向数据包数据的指针放入发送环中的某个描述符中。阅读手册的第 4.2.2 节，了解如何将数据包放入发送描述符并指示 Tulip 发送它。
 
@@ -1698,7 +1698,7 @@ tx: waiting for 32 UDP packets...
 tx: OK
 ```
 
-##### 第三步: 接收
+#### 第三步: 接收
 
 你的初始化代码应该已经配置了 Tulip 在接收到数据包时产生中断。这些中断到达 IRQ 33。在 `tulip.c` 中定义一个中断处理函数，并修改 `trap.c` 中的 `devintr()`，使其在 irq 为 33 时调用你的处理程序。
 
