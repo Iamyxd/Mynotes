@@ -1,6 +1,6 @@
 ---
 created: 2026-07-14T11:53
-updated: 2026-07-16T19:29
+updated: 2026-09-10T13:59
 ---
 ### 一、 `sql`的基础框架：
 
@@ -113,4 +113,29 @@ sql与其他语言一样，会优先进行AND运算，列如：
 3. `"[]"`通配符：指定方括号里面的字符集用于匹配，`WHERE name LIKE '[JM]%'`会返回以J或M开头的name，但是它只能匹配方括号里面的单个字符，你还可以这样`'[^JM]'`用于匹配不以J或M开头的name,这与NOT的功能是一样的
 
 注意：通配符虽然强大，但是它会增加搜索的开销，即便是使用通配符，也最好不要把它放在开头
+
+### 字段的处理
+#### 1.拼接
+
+`postgresql`中使用"||"号对两个字段进行拼接:
+```sql
+SELECT vend_name || '('|| vend_country || ')'--||表示加,拼接括号
+FROM vendors
+ORDER BY vend_name;
+```
+
+#### 2.起别名(Alias)
+
+使用AS关键字对新的字段进行命名:
+```sql
+SELECT prod_id,prod_price,
+prod_price*0.9 AS sale_price
+FROM products;
+```
+
+或者是对已有的字段进行命名:
+`SELECT vend_name AS vname`
+
+
+
 

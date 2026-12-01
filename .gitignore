@@ -1,3 +1,7 @@
 /Evolutions
 /Obsidian/.obsidian
 /.obsidian
+.obsidian/
+.trash/
+.DS_Store
+.claude/

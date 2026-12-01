@@ -1,8 +1,8 @@
 ---
 created: 2026-06-10T23:35
-updated: 2026-06-12T15:29
+updated: 2026-11-28T12:55
 ---
-**1.元组i结构体**
+**1.元组结构体**
 ```rust
 use std::ops::Add;
 struct Millimeters(u32);
