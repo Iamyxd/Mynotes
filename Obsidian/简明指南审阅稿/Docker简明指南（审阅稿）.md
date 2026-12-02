@@ -8,10 +8,10 @@ status: 未审核
 
 | 我想做什么 | 从哪里查 |
 | --- | --- |
-| 启动服务，从浏览器访问 | [运行一个网页](#运行一个网页) |
-| 看容器状态、暂停、重启或删除 | [按容器状态选择命令](#按容器状态选择命令) |
-| 在容器里运行命令，再回到宿主机 | [进入与离开容器](#进入与离开容器) |
-| 看最近的日志、排查网页打不开 | [查看日志与排错](#查看日志与排错) |
+| 启动服务，从浏览器访问 | [[#运行一个网页\|运行一个网页]] |
+| 看容器状态、暂停、重启或删除 | [[#按容器状态选择命令\|按容器状态选择命令]] |
+| 在容器里运行命令，再回到宿主机 | [[#进入与离开容器\|进入与离开容器]] |
+| 看最近的日志、排查网页打不开 | [[#查看日志与排错\|查看日志与排错]] |
 
 ## 运行一个网页
 
@@ -86,4 +86,6 @@ docker logs --tail 5 -f notes-web
 | 网页打不开 | 用 `docker ps -a` 看状态。若为 `Exited`，读 `docker logs notes-web`。若为 `Up`，用 `docker port notes-web` 核对端口映射 |
 | `pause` 报 `freezer not supported` | Linux 容器的暂停依赖 cgroup 冻结功能。这个报错表示当前环境缺少该能力。若改用 `stop` 再 `start`，应用进程会从头启动 |
 
-[Docker 容器命令](https://docs.docker.com/reference/cli/docker/container/) · [暂停容器](https://docs.docker.com/reference/cli/docker/container/pause/) · [接回终端](https://docs.docker.com/reference/cli/docker/container/attach/) · [对照原笔记](../Resources/Docker简明指南.md) · [返回系列索引](README.md)
+[Docker 容器命令](https://docs.docker.com/reference/cli/docker/container/) · [暂停容器](https://docs.docker.com/reference/cli/docker/container/pause/) · [接回终端](https://docs.docker.com/reference/cli/docker/container/attach/) · [[Docker简明指南|对照原笔记]] · [[./README|返回系列索引]]
+
+[[笔记导航|总目录]]
